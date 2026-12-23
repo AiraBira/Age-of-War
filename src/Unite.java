@@ -1,12 +1,9 @@
-package main;
-
-import librairies.StdDraw;
-
 public abstract class Unite {
     protected boolean inContact;
     protected final double Y = 15; // à changer en fonction de l'écran
     protected double x;
     protected double length;
+
     protected double speed;
 
     protected int pv;
@@ -16,7 +13,8 @@ public abstract class Unite {
     protected int tps_prod;
     protected int butin;
 
-    public Unite(double x, double length, double speed, int pv, int atk, int cout, int tps_atk, int tps_prod, int butin) {
+    public Unite(double x, double length, double speed, int pv, int atk, int cout, int tps_atk, int tps_prod,
+            int butin) {
         this.inContact = false;
         this.x = x;
         this.length = length;
@@ -34,10 +32,12 @@ public abstract class Unite {
         this.x += speed;
     }
 
+    //public void 
+
     public void draw() {
         StdDraw.setPenRadius(0.02);
         StdDraw.setPenColor(StdDraw.RED);
-        StdDraw.filledRectangle(this.getX(), this.getY(), this.getLength()/2, this.getLength());
+        StdDraw.filledRectangle(this.getX(), this.getY(), this.getLength() / 2, this.getLength());
     }
 
     public void setSpeed(double speed) {

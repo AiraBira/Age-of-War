@@ -1,4 +1,3 @@
-package main;
 
 /**
  * Classe de lancement du projet.

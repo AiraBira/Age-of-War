@@ -1,4 +1,3 @@
-package main;
 
 public class Unite_A_Distance extends Unite {
     

@@ -1,0 +1,29 @@
+﻿[
+  {
+    "epoque": 1,
+    "seuil": 200,
+    "unites": [
+      { "nom": "Clubman", "coutOr": 15, "pv": 50, "attaque": 10, "cadenceAttaque": 1.5, "tempsProduction": 2, "particularite": "corps_a_corps", "recompenseXP": 10, "recompenseOr": 20 },
+      { "nom": "Lanceur", "coutOr": 30, "pv": 40, "attaque": 15, "cadenceAttaque": 2, "tempsProduction": 3, "particularite": "distance", "recompenseXP": 15, "recompenseOr": 35 },
+      { "nom": "Dino", "coutOr": 60, "pv": 90, "attaque": 20, "cadenceAttaque": 2, "tempsProduction": 4, "particularite": "corps_a_corps", "recompenseXP": 25, "recompenseOr": 50 }
+    ]
+  },
+  {
+    "epoque": 2,
+    "seuil": 800,
+    "unites": [
+      { "nom": "Épéiste", "coutOr": 30, "pv": 100, "attaque": 20, "cadenceAttaque": 1.5, "tempsProduction": 3, "particularite": "corps_a_corps", "recompenseXP": 25, "recompenseOr": 40 },
+      { "nom": "Archer", "coutOr": 60, "pv": 80, "attaque": 25, "cadenceAttaque": 2, "tempsProduction": 4, "particularite": "distance", "recompenseXP": 40, "recompenseOr": 70 },
+      { "nom": "Cavalier", "coutOr": 120, "pv": 160, "attaque": 35, "cadenceAttaque": 2, "tempsProduction": 5, "particularite": "corps_a_corps", "recompenseXP": 60, "recompenseOr": 110 }
+    ]
+  },
+  {
+    "epoque": 3,
+    "seuil": 1500,
+    "unites": [
+      { "nom": "Soldat", "coutOr": 100, "pv": 200, "attaque": 40, "cadenceAttaque": 1, "tempsProduction": 3, "particularite": "corps_a_corps", "recompenseXP": 60, "recompenseOr": 110 },
+      { "nom": "Sniper", "coutOr": 200, "pv": 150, "attaque": 60, "cadenceAttaque": 2.5, "tempsProduction": 5, "particularite": "distance", "recompenseXP": 100, "recompenseOr": 220 },
+      { "nom": "Tank", "coutOr": 400, "pv": 400, "attaque": 80, "cadenceAttaque": 2, "tempsProduction": 7, "particularite": "corps_a_corps", "recompenseXP": 150, "recompenseOr": 300 }
+    ]
+  }
+]

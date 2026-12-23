@@ -1,4 +1,3 @@
-package main;
 
 public class Unite_Corps_A_Corps extends Unite{
     

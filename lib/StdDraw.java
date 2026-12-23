@@ -1,4 +1,3 @@
-package librairies;
 
 /******************************************************************************
  *  Compilation:  javac StdDraw.java

@@ -1,4 +1,5 @@
 public abstract class Unite {
+    protected boolean enVie = true;
     protected boolean inContact;
     protected final double Y = 15; // à changer en fonction de l'écran
     protected double x;
@@ -28,11 +29,22 @@ public abstract class Unite {
         this.butin = butin;
     }
 
-    public void move() {
-        this.x += speed;
+    public void move(boolean droite) {
+        if (droite){
+            this.x += speed;
+        }
+        else{
+            this.x -= speed;
+        }
     }
 
-    //public void 
+    public void prend_degats(Unite u){
+        setPv(getPv() - u.getAtk());
+        if(getPv() <= 0){
+            setEnVie(false);
+            
+        }
+    }
 
     public void draw() {
         StdDraw.setPenRadius(0.02);
@@ -122,5 +134,13 @@ public abstract class Unite {
 
     public double getX() {
         return x;
+    }
+
+    public boolean isEnVie() {
+        return enVie;
+    }
+
+    public void setEnVie(boolean enVie) {
+        this.enVie = enVie;
     }
 }

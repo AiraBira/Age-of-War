@@ -10,12 +10,17 @@ public abstract class Unite {
     protected int pv;
     protected int atk;
     protected int cout;
-    protected int tps_atk;
+    protected double tps_atk;
+    protected double compteur_atk = 0;
+
     protected int tps_prod;
-    protected int butin;
+    protected int butin_or;
+    protected int butin_exp;
+    private String cheminImage;
+    private boolean versDroite = true;
 
     public Unite(double x, double length, double speed, int pv, int atk, int cout, int tps_atk, int tps_prod,
-            int butin) {
+            int butin_or, int butin_exp) {
         this.inContact = false;
         this.x = x;
         this.length = length;
@@ -26,7 +31,9 @@ public abstract class Unite {
         this.cout = cout;
         this.tps_atk = tps_atk;
         this.tps_prod = tps_prod;
-        this.butin = butin;
+
+        this.butin_or = butin_or;
+        this.butin_exp = butin_exp;
     }
 
     public void move(boolean droite) {
@@ -39,17 +46,37 @@ public abstract class Unite {
     }
 
     public void prend_degats(Unite u){
-        setPv(getPv() - u.getAtk());
-        if(getPv() <= 0){
-            setEnVie(false);
-            
+        if(compteur_atk >= getTps_atk()){
+            setPv(getPv() - u.getAtk());
+            if(getPv() <= 0){
+                setEnVie(false);
+            }
+            compteur_atk = 0;
         }
+        compteur_atk++; 
+        System.out.println(compteur_atk);
+        System.out.println(getPv());
     }
 
     public void draw() {
+        if (cheminImage != null) {
+            if (versDroite) {
+                StdDraw.picture(getX(), getY(), cheminImage, 15, 10);
+            } else {
+                StdDraw.pictureMiroir(getX(), getY(), cheminImage, 15, 10);
+            }
+            return;
+        }
+
+        // Carré de secours pour les unités de test sans sprite.
         StdDraw.setPenRadius(0.02);
         StdDraw.setPenColor(StdDraw.RED);
-        StdDraw.filledRectangle(this.getX(), this.getY(), this.getLength() / 2, this.getLength());
+        StdDraw.filledRectangle(getX(), getY(), getLength() / 2, getLength());
+    }
+
+    public void setSprite(String cheminImage, boolean versDroite) {
+        this.cheminImage = cheminImage;
+        this.versDroite = versDroite;
     }
 
     public void setSpeed(double speed) {
@@ -92,7 +119,7 @@ public abstract class Unite {
         this.cout = cout;
     }
 
-    public int getTps_atk() {
+    public double getTps_atk() {
         return tps_atk;
     }
 
@@ -106,14 +133,6 @@ public abstract class Unite {
 
     public void setTps_prod(int tps_prod) {
         this.tps_prod = tps_prod;
-    }
-
-    public int getButin() {
-        return butin;
-    }
-
-    public void setButin(int butin) {
-        this.butin = butin;
     }
 
     public double getLength() {
@@ -142,5 +161,21 @@ public abstract class Unite {
 
     public void setEnVie(boolean enVie) {
         this.enVie = enVie;
+    }
+
+    public int getButin_or() {
+        return butin_or;
+    }
+
+    public void setButin_or(int butin_or) {
+        this.butin_or = butin_or;
+    }
+
+    public int getButin_exp() {
+        return butin_exp;
+    }
+
+    public void setButin_exp(int butin_exp) {
+        this.butin_exp = butin_exp;
     }
 }

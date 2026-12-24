@@ -1,7 +1,7 @@
 ﻿[
   {
     "epoque": 1,
-    "seuil": 200,
+    "seuil": 10,
     "production_or" :  2,
     "unites": [
       { "nom": "Clubman", "coutOr": 15, "pv": 50, "attaque": 10, "cadenceAttaque": 1.5, "tempsProduction": 2, "particularite": "corps_a_corps", "recompenseXP": 10, "recompenseOr": 20 },

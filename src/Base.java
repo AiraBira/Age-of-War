@@ -71,7 +71,7 @@ public class Base {
         // incrémentation de l'or grâce à la production automatique de la base
         if (isIncrement_or_valide()) {
             incrementer_or();
-            incrementer_exp(1);
+            //incrementer_exp(1);
             setCompteur_or(0);
             setIncrement_or_valide(false);
         }
@@ -122,7 +122,7 @@ public class Base {
             if (isEvolution_possible()) {
                 System.out.println("L'evolution est possible !");
                 StdDraw.setPenColor(StdDraw.LIME);
-                StdDraw.filledRectangle(x_ecriture, 5, 8, 5);
+                StdDraw.filledRectangle(x_ecriture, 5, 8, 4);
                 StdDraw.setPenColor(StdDraw.GREEN);
                 StdDraw.text(x_ecriture, 5, "EVOLUER");
             }
@@ -142,7 +142,7 @@ public class Base {
         }
     }
 
-    
+
     public int getPv() {
         return pv;
     }
